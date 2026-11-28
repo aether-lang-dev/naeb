@@ -100,7 +100,14 @@
 # tools/check_layers.sh, which failed only because the lab copy carried macOS `._*`
 # AppleDouble files (a tar artifact); with them deleted it passes, and ae/tests/redteam/run.sh
 # passes in the same run. Mocks and fixtures only, no provider traffic.
-AE_PIN=0.949.0
+# 0.951.0 (2026-11-28): a tracking-only bump, no new primitive needed and no source change.
+# 0.950.0 changes only the FreeBSD release (links FreeBSD base's OpenSSL and zlib) and 0.951.0
+# only adds contrib.xmp setters; naeb uses neither. Verified on ae-x64 (Ubuntu 22.04 x86_64, the
+# released 0.951.0) with the host heavily loaded and its disk full: aeb .tests.ae 87 of 89, with
+# the redteam line, check_layers.sh, workspace.sh and tui_e2e.sh passing; the three reds
+# (process_test, prompt_test: build failed with no compiler error, agent_test) each build and
+# pass when run alone on the same host. Mocks and fixtures only, no provider traffic.
+AE_PIN=0.951.0
 
 # v0.344 (2026-11-12): aether.program and aether.program_test with lib().
 # v0.347 (2026-11-15): `aeb .tests.ae` refuses an unclosed or nested builder
