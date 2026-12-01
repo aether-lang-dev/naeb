@@ -107,7 +107,14 @@
 # the redteam line, check_layers.sh, workspace.sh and tui_e2e.sh passing; the three reds
 # (process_test, prompt_test: build failed with no compiler error, agent_test) each build and
 # pass when run alone on the same host. Mocks and fixtures only, no provider traffic.
-AE_PIN=0.951.0
+# 0.958.0 (2026-12-01): a tracking-only bump, no new primitive needed and no source change.
+# 0.958.0 only makes a typed declaration of a module-level slice var's name inside a function
+# store into the global (as plain assignment does) rather than free its buffer, and E0900 now
+# refuses it where it refuses plain assignment; naeb has no such declaration. Verified on cachyos
+# with the released 0.958.0, from a 10-character checkout path (~/n958): aeb .tests.ae 90 of 90
+# passing in one run, and ae/tests/redteam/run.sh: 230 ok, 0 failures. Mocks and fixtures only,
+# no provider traffic.
+AE_PIN=0.958.0
 
 # v0.344 (2026-11-12): aether.program and aether.program_test with lib().
 # v0.347 (2026-11-15): `aeb .tests.ae` refuses an unclosed or nested builder
