@@ -94,10 +94,10 @@ expect_imports $T/web_search/module.ae "naeb.jsonx|naeb.lock|naeb.provider.sse|n
 # std.zip only reads the wrapper's distribution in memory) and starts no process.
 expect_imports ae/naeb/maven/gav/module.ae "std.list|std.string|std.time"
 expect_imports ae/naeb/maven/pom/module.ae "std.list|std.string|std.xml"
-expect_imports ae/naeb/maven/pgp/module.ae "std.bytes|std.cryptography|std.cryptography.ed25519|std.cryptography.rsa|std.encoding|std.list|std.string"
+expect_imports ae/naeb/maven/pgp/module.ae "extra.cryptography.legacy.sha1|std.bytes|std.cryptography|std.cryptography.ed25519|std.cryptography.rsa|std.encoding|std.list|std.string"
 expect_imports ae/naeb/maven/repo/module.ae "std.http.client|std.string"
 expect_imports ae/naeb/maven/wrapper/module.ae "std.string"
-expect_imports ae/naeb/maven/broker/module.ae "naeb.jsonx|naeb.lock|naeb.maven.gav|naeb.maven.pgp|naeb.maven.pom|naeb.maven.repo|naeb.maven.wrapper|naeb.tools.atomic_file|std.cryptography|std.fs|std.list|std.map|std.string|std.time|std.zip"
+expect_imports ae/naeb/maven/broker/module.ae "extra.cryptography.legacy.digest|naeb.jsonx|naeb.lock|naeb.maven.gav|naeb.maven.pgp|naeb.maven.pom|naeb.maven.repo|naeb.maven.wrapper|naeb.tools.atomic_file|std.cryptography|std.fs|std.list|std.map|std.string|std.time|std.zip"
 expect_imports $T/module.ae "std.json|naeb.fence|naeb.image|naeb.jsonx|naeb.lock|naeb.maven.broker|naeb.provider.types|naeb.sandbox|naeb.sysenv|naeb.tools.agent|naeb.tools.agent_input|naeb.tools.agent_sessions|naeb.tools.atomic_file|naeb.tools.background|naeb.tools.bash|naeb.tools.changes|naeb.tools.denials|naeb.tools.egress|naeb.tools.file_state|naeb.tools.files|naeb.tools.jail|naeb.tools.llm_call|naeb.tools.mcp_tool|naeb.tools.progress|naeb.tools.registry|naeb.tools.search|naeb.tools.undo|naeb.tools.view|naeb.tools.web|naeb.tools.web_search|std.list|std.os|std.strbuilder|std.string|std.sync"
 
 # The Session + provider slice.

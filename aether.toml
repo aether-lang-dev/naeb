@@ -1,0 +1,12 @@
+# naeb's Aether package dependencies, for `ae add` / `ae install`. The build
+# itself is aeb (.build.ae); aeb puts each dependency's module root on a
+# program's path through `ae lib-path`.
+[package]
+name = "naeb"
+license = "MIT"
+
+[dependencies]
+"github.com/aether-lang-dev/aether-extra-cryptography" = "v0.1.1"
+
+[dependency-hashes]
+"github.com/aether-lang-dev/aether-extra-cryptography" = "sha256-47d352702ea8f8a9ed3f63b67cc6e558449e618f3f2739e7ec06dd8bd45e5c5d"

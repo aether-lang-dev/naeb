@@ -35,6 +35,7 @@ import std.map
 import std.string
 import std.time
 import std.cryptography
+import extra.cryptography.legacy.digest
 import std.zip
 import naeb.jsonx
 import naeb.lock
@@ -208,14 +209,22 @@ first_token_(s: string) -> string {
     return string.to_lower(t)
 }
 
+// `algo`'s hex digest: a legacy one (a repository's .sha1, which Maven
+// still publishes) from aether-extra-cryptography, which std.cryptography
+// refuses since Aether 0.967.0; a modern one from std.
+hash_hex_(algo: string, data: byte[]) -> (string, string) {
+    if digest.hash_supported(algo) == 1 { return digest.hash_hex(algo, data) }
+    return cryptography.hash_hex(algo, data)
+}
+
 // The lower-case hex digest of `data` (binary-safe).
 digest_hex_(algo: string, data: string) -> (string, string) {
     n = string.length(data)
     if n == 0 {
-        h0, e0 = cryptography.hash_hex(algo, string.bytes(" ")[0..0])
+        h0, e0 = hash_hex_(algo, string.bytes(" ")[0..0])
         return string.to_lower(h0), e0
     }
-    h, err = cryptography.hash_hex(algo, string.bytes(data)[0..n])
+    h, err = hash_hex_(algo, string.bytes(data)[0..n])
     return string.to_lower(h), err
 }
 

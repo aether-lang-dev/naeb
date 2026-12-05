@@ -30,7 +30,7 @@ write_commit_() {
     fs.write(path, text)
 }
 
-aeb(cap) {
+aeb(cap, os, fs) {
     write_commit_()
     bldr.build() {
         aether.program() {

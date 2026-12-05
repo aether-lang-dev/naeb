@@ -114,7 +114,17 @@
 # with the released 0.958.0, from a 10-character checkout path (~/n958): aeb .tests.ae 90 of 90
 # passing in one run, and ae/tests/redteam/run.sh: 230 ok, 0 failures. Mocks and fixtures only,
 # no provider traffic.
-AE_PIN=0.958.0
+# 0.967.0 (2026-12-05): a real move. 0.965.0-0.967.0 moved the collision-broken hashes out
+# of std.cryptography into the aether-extra-cryptography package (std refuses them by name)
+# and removed cryptography.sha256_file. naeb now takes SHA-1 from that package (aether.toml,
+# v0.1.1, pinned by hash) for a PGP v4 key's fingerprint (RFC 4880 defines it as SHA-1) and
+# a Maven repository's .sha1 checksum file; a SHA-1 *signature* stays refused, as std refuses
+# it. fence/policy reads, then hashes, in place of sha256_file. The package's own floor is
+# 0.967.0. Verified on cachyos with the released 0.967.0 and aeb built from main (see
+# AEB_REF), from a 10-character checkout path (~/n967): aeb .tests.ae 90 of 90 passing,
+# tools/check_layers.sh 155 ok, ae/tests/redteam/run.sh 0 failures. Mocks and fixtures
+# only, no provider traffic.
+AE_PIN=0.967.0
 
 # v0.344 (2026-11-12): aether.program and aether.program_test with lib().
 # v0.347 (2026-11-15): `aeb .tests.ae` refuses an unclosed or nested builder
@@ -126,4 +136,10 @@ AE_PIN=0.958.0
 # Verified: installed with get.sh at AEB_REF=v0.349 into its own prefix, aeb
 # .build.ae and aeb .tests.ae on cachyos and aeb .build.ae on macOS arm64 (see
 # the commit that moved it).
-AEB_REF=v0.349
+# 6eebcd26 (2026-12-05), aeb main, not a release: every released aeb (v0.350 included) calls
+# cryptography.sha256_file in its own lib, which Aether 0.967.0 removed, so none builds
+# naeb on 0.967.0; 6eebcd26 ("Hash files with cache.hash_file") is the fix. aeb v0.350 also
+# seals build files: one that uses os or fs directly declares them, so .build.ae's
+# entrypoint is now `aeb(cap, os, fs)`. Move this to the first aeb release after v0.350.
+# Verified: built from 6eebcd26 into its own prefix on cachyos, with the AE_PIN results above.
+AEB_REF=6eebcd26

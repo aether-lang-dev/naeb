@@ -13,6 +13,7 @@ import std.string
 import std.bytes
 import std.encoding
 import std.cryptography
+import extra.cryptography.legacy.sha1
 import std.cryptography.rsa
 import std.cryptography.ed25519
 
@@ -202,9 +203,11 @@ key_of_(body: string) -> *Key {
     bytes.set(pre, 1, (blen >> 8) & 255)
     bytes.set(pre, 2, blen & 255)
     framed = string.concat(bytes.finish(pre, 3), body)
-    d, _dn, derr = cryptography.hash_bytes("sha1", string.bytes(framed)[0..string.length(framed)])
-    if derr != "" { return null }
-    k.fpr = hex_(d)
+    // A v4 fingerprint is SHA-1 by RFC 4880 (12.2), not a choice: since Aether
+    // 0.967.0 that comes from aether-extra-cryptography, std refusing SHA-1.
+    fpr = sha1.sha1_hex(string.bytes(framed)[0..string.length(framed)])
+    if fpr == "" { return null }
+    k.fpr = string.to_upper(fpr)
     k.keyid = string.substring(k.fpr, 24, 40)
     return k
 }

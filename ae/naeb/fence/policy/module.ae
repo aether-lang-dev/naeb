@@ -101,7 +101,10 @@ sha_of_text_(text: string) -> string {
 }
 
 sha_of_file_(path: string) -> string {
-    h, err = cryptography.sha256_file(path)
+    // read, then hash: cryptography.sha256_file left in Aether 0.967.0
+    data, _n, rerr = fs.read_binary(path)
+    if rerr != "" { return "" }
+    h, err = cryptography.sha256_hex(string.bytes(data))
     if err != "" { return "" }
     return h
 }
