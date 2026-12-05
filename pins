@@ -120,8 +120,8 @@
 # v0.1.1, pinned by hash) for a PGP v4 key's fingerprint (RFC 4880 defines it as SHA-1) and
 # a Maven repository's .sha1 checksum file; a SHA-1 *signature* stays refused, as std refuses
 # it. fence/policy reads, then hashes, in place of sha256_file. The package's own floor is
-# 0.967.0. Verified on cachyos with the released 0.967.0 and aeb built from main (see
-# AEB_REF), from a 10-character checkout path (~/n967): aeb .tests.ae 90 of 90 passing,
+# 0.967.0. Verified on cachyos with the released 0.967.0 and aeb built from main (6eebcd26, since
+# replaced by v0.351; see AEB_REF), from a 10-character checkout path (~/n967): aeb .tests.ae 90 of 90 passing,
 # tools/check_layers.sh 155 ok, ae/tests/redteam/run.sh 0 failures. Mocks and fixtures
 # only, no provider traffic.
 AE_PIN=0.967.0
@@ -136,10 +136,13 @@ AE_PIN=0.967.0
 # Verified: installed with get.sh at AEB_REF=v0.349 into its own prefix, aeb
 # .build.ae and aeb .tests.ae on cachyos and aeb .build.ae on macOS arm64 (see
 # the commit that moved it).
-# 6eebcd26 (2026-12-05), aeb main, not a release: every released aeb (v0.350 included) calls
-# cryptography.sha256_file in its own lib, which Aether 0.967.0 removed, so none builds
-# naeb on 0.967.0; 6eebcd26 ("Hash files with cache.hash_file") is the fix. aeb v0.350 also
-# seals build files: one that uses os or fs directly declares them, so .build.ae's
-# entrypoint is now `aeb(cap, os, fs)`. Move this to the first aeb release after v0.350.
-# Verified: built from 6eebcd26 into its own prefix on cachyos, with the AE_PIN results above.
-AEB_REF=6eebcd26
+# v0.351 (2026-12-05): the first aeb release that builds on 0.967.0. Every earlier release
+# (v0.350 included) calls cryptography.sha256_file in its own lib, which Aether 0.967.0
+# removed; v0.351 hashes files with cache.hash_file and its floor is Aether 0.967.0. Since
+# v0.350 build files are sealed: one that uses os or fs directly declares them, so
+# .build.ae's entrypoint is `aeb(cap, os, fs)`. This replaces the pin on aeb main
+# (6eebcd26) used for the 0.967.0 move. Verified: installed with get.sh at AEB_REF=v0.351
+# into its own prefix on cachyos, with the AE_PIN results above re-run from a 10-character checkout path (~/n351):
+# aeb .tests.ae 90 of 90 passing, tools/check_layers.sh 155 ok, ae/tests/redteam/run.sh
+# 0 failures. Mocks and fixtures only, no provider traffic.
+AEB_REF=v0.351
