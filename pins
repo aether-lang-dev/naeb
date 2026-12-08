@@ -145,4 +145,8 @@ AE_PIN=0.967.0
 # into its own prefix on cachyos, with the AE_PIN results above re-run from a 10-character checkout path (~/n351):
 # aeb .tests.ae 90 of 90 passing, tools/check_layers.sh 155 ok, ae/tests/redteam/run.sh
 # 0 failures. Mocks and fixtures only, no provider traffic.
-AEB_REF=v0.351
+# v0.352 (2026-12-08): a tracking bump, no new primitive needed and no build-file
+# change. v0.352 skips up-to-date c, cpp, zig, dart and moonbit steps and works out
+# regen caps over a module's whole import closure; its floor is still Aether 0.967.0.
+# Verified: the build compiles (see the commit).
+AEB_REF=v0.352
