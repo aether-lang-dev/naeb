@@ -127,7 +127,10 @@
 # 0.984.0 (2026-12-12): a tracking-only bump, no new primitive needed and no source change.
 # Verified on ae-x64 with the released 0.984.0 and aeb v0.353, from a short checkout path
 # (~/al/n); results in the commit message. Mocks and fixtures only, no provider traffic.
-AE_PIN=0.984.0
+# 0.985.0 (2026-12-13): a tracking-only bump, no new primitive needed and no source change.
+# Verified on ae-x64 with the released 0.985.0 and aeb v0.353, from a short checkout path;
+# results in the commit message. Mocks and fixtures only, no provider traffic.
+AE_PIN=0.985.0
 
 # v0.344 (2026-11-12): aether.program and aether.program_test with lib().
 # v0.347 (2026-11-15): `aeb .tests.ae` refuses an unclosed or nested builder
